@@ -1,0 +1,101 @@
+## `Users`
+| Column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              |  integer  | not null, primary key     |
+| `username`        |   string  | not null, indexed, unique |
+| `full_name`       |   string  | not null                  |
+| `email`           |   string  | not null, indexed, unique |
+| `password_digest` |   string  | not null                  |
+| `session_token`   |   string  | not null, indexed, unique |
+
+* index on `username, unique: true`
+* index on `email, unique: true`
+* index on `session_token, unique: true`
+* `has_many` comments
+* `has_many` authored_likes
+* `has_many` images
+* `has_many` in_follows, foreign_key: `followee_id`
+* `has_many` out_follows, foreign_key: `follower_id`
+* `has_many` followers(as a followee `through` in_follows
+* `has_many` following(as a follower `through` out_follows
+* `has_many` sent_messages, foreign_key: `senders`
+* `has_many` received_messages, foreign_key: `recipient`
+
+***
+
+## `Images`
+| `Column name` | data type | details                        |
+|---------------|:---------:|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `user_id`     | integer   | not null, indexed, foreign key |
+| `image_url`   | string    | not null                       |
+
+* index on `user_id`
+* `has_many` comments
+* `has_many` likes
+* `has_many` hashtags
+* `belongs_to` user
+
+*** 
+## `Comments`
+| `Column name` | data type | details               |
+|---------------|-----------|-----------------------|
+| `id`          | integer   | not null, primary key |
+| `user_id`     | integer   | not null, indexed     |
+| `image_id`    | integer   | not null, indexed     |
+
+* indexed on `user_id`
+* indexed on `image_id`
+* `belongs_to` author, foreign_key: `user_id`
+* `belongs_to` image, foreign_key: `image_id`
+
+***
+## `Likes`
+| `Column name` | data type | details               |
+|---------------|-----------|-----------------------|
+| `id`          | integer   | not null, primary key |
+| `user_id`     | integer   | not null, indexed     |
+| `image_id`    | integer   | not null, indexed     |
+
+* indexed on `user_id`
+* indexed on `image_id`
+* `belongs_to` author, foreign_key: `user_id`
+* `belongs_to` image, foreign_key: `image_id`
+
+***
+## `Followers`
+| `Column name` | data type | details               |
+|---------------|-----------|-----------------------|
+| `id`          | integer   | not null, primary key |
+| `followee_id`     | integer   | not null, indexed     |
+| `follower_id`    | integer   | not null, indexed     |
+
+* indexed on `followee_id`
+* indexed on `follower_id`
+* `belongs_to` followee, foreign_key: `followee_id`
+* `belongs_to` follower, foreign_key: `follower_id`
+
+***
+## `Direct message`
+| `Column name` | data type | details               |
+|---------------|-----------|-----------------------|
+| `id`          | integer   | not null, primary key |
+| `sender_id`   | integer   | not null, indexed     |
+| `recipient_id`| integer   | not null, indexed     |
+
+* indexed on `sender_id`
+* indexed on `recipient_id`
+* `belongs_to` sender, foreign_key: `sender_id`
+* `belongs_to` recipient, foreign_key: `recipient_id`
+
+***
+## `Hashtags`
+| `Column name` | data type | details                  |
+|---------------|-----------|--------------------------|
+| `id`          | integer   | not null, primary key    |
+| `name`        | string    | not null, indexed        |
+| `image_id`    | integer   | not null, indexed        |
+
+* indexed on `name`
+* indexed on `image_id`
+* `belongs_to` image, foreign_key: `image_id`
