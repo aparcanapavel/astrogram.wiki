@@ -1,1 +1,7 @@
 Welcome to the astrogram wiki!
+
+[MVP List](https://github.com/aparcanapavel/astrogram/wiki/MVP-list)
+
+[Database Schema](https://github.com/aparcanapavel/astrogram/wiki/Database-Schema)
+
+[Sample State](https://github.com/aparcanapavel/astrogram/wiki/Astrogram-State)
