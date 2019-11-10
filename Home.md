@@ -5,3 +5,5 @@ Welcome to the astrogram wiki!
 [Database Schema](https://github.com/aparcanapavel/astrogram/wiki/Database-Schema)
 
 [Sample State](https://github.com/aparcanapavel/astrogram/wiki/Astrogram-State)
+
+[Frontend Routes](https://github.com/aparcanapavel/astrogram/wiki/Frontend-Routes)
