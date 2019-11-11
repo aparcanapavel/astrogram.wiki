@@ -16,11 +16,11 @@
 * `/users/:userId`
   * UserProfile
 
-* `/posts/new`
+* `/images/new`
   * PostForm
 
-* `/posts/:imageId`
+* `/images/:imageId`
   * PostShow
 
-* `/posts/:imageId/edit`
+* `/images/:imageId/edit`
   * PostEditForm
