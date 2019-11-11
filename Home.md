@@ -1,5 +1,7 @@
 Welcome to the astrogram wiki!
 
+* Heroku page 
+
 * [MVP List](https://github.com/aparcanapavel/astrogram/wiki/MVP-list)
 
 * [Database Schema](https://github.com/aparcanapavel/astrogram/wiki/Database-Schema)
