@@ -25,6 +25,8 @@ Astrogram is an instagram clone that aims to connect users through images of any
 ## 7. Dashboard and Profile(2)
 * Users feed of authors they follow
 * Users have a public profile of their own posts.
-### 8. Bonus
+## 8. Production README(0.5)
+
+## Bonus
 * `Users will be able to send direct messages `
 * `Images can be grouped with hashtags`
