@@ -14,12 +14,12 @@
 * `has_many` comments
 * `has_many` authored_likes
 * `has_many` images
-* `has_many` in_follows, foreign_key: `followee_id`
-* `has_many` out_follows, foreign_key: `follower_id`
-* `has_many` followers(as a followee `through` in_follows
-* `has_many` following(as a follower `through` out_follows
-* `has_many` sent_messages, foreign_key: `senders`
-* `has_many` received_messages, foreign_key: `recipient`
+* `has_many` in_follows, foreign_key: `followee_id` (followers table)
+* `has_many` out_follows, foreign_key: `follower_id` (followers table)
+* `has_many` followers(as a followee `through` in_follows (followers table)
+* `has_many` following(as a follower `through` out_follows (followers table)
+* `has_many` sent_messages, foreign_key: `senders` (messages table)
+* `has_many` received_messages, foreign_key: `recipient` (messages table)
 
 ***
 
@@ -46,8 +46,8 @@
 
 * indexed on `user_id`
 * indexed on `image_id`
-* `belongs_to` author, foreign_key: `user_id`
-* `belongs_to` image, foreign_key: `image_id`
+* `belongs_to` author, foreign_key: `user_id` (users table)
+* `belongs_to` image, foreign_key: `image_id` (images table)
 
 ***
 ## `Likes`
@@ -59,8 +59,8 @@
 
 * indexed on `user_id`
 * indexed on `image_id`
-* `belongs_to` author, foreign_key: `user_id`
-* `belongs_to` image, foreign_key: `image_id`
+* `belongs_to` author, foreign_key: `user_id` (users table)
+* `belongs_to` image, foreign_key: `image_id` (images table)
 
 ***
 ## `Followers`
@@ -72,8 +72,8 @@
 
 * indexed on `followee_id`
 * indexed on `follower_id`
-* `belongs_to` followee, foreign_key: `followee_id`
-* `belongs_to` follower, foreign_key: `follower_id`
+* `belongs_to` followee, foreign_key: `followee_id` (users table)
+* `belongs_to` follower, foreign_key: `follower_id` (users table
 
 ***
 ## `Direct message`
@@ -85,8 +85,8 @@
 
 * indexed on `sender_id`
 * indexed on `recipient_id`
-* `belongs_to` sender, foreign_key: `sender_id`
-* `belongs_to` recipient, foreign_key: `recipient_id`
+* `belongs_to` sender, foreign_key: `sender_id` (users table)
+* `belongs_to` recipient, foreign_key: `recipient_id` (users table)
 
 ***
 ## `Hashtags`
@@ -98,4 +98,4 @@
 
 * indexed on `name`
 * indexed on `image_id`
-* `belongs_to` image, foreign_key: `image_id`
+* `belongs_to` image, foreign_key: `image_id` (images table
