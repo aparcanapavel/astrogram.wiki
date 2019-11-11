@@ -16,8 +16,8 @@
 * `has_many` images
 * `has_many` in_follows, foreign_key: `followee_id` (followers table)
 * `has_many` out_follows, foreign_key: `follower_id` (followers table)
-* `has_many` followers(as a followee `through` in_follows (followers table)
-* `has_many` following(as a follower `through` out_follows (followers table)
+* `has_many` followers(as a followee `through` in_follows) (followers table)
+* `has_many` following(as a follower `through` out_follows) (followers table)
 * `has_many` sent_messages, foreign_key: `senders` (messages table)
 * `has_many` received_messages, foreign_key: `recipient` (messages table)
 
@@ -98,4 +98,4 @@
 
 * indexed on `name`
 * indexed on `image_id`
-* `belongs_to` image, foreign_key: `image_id` (images table
+* `belongs_to` image, foreign_key: `image_id` (images table)
