@@ -27,7 +27,7 @@
 | `Column name` | data type | details                        |
 |---------------|:---------:|--------------------------------|
 | `id`          | integer   | not null, primary key          |
-| `user_id`     | integer   | not null, indexed, foreign key |
+| `author_id`     | integer   | not null, indexed, foreign key |
 | `image_url`   | string    | not null                       |
 | `caption`     | text      |                                |
 
@@ -35,7 +35,7 @@
 * `has_many` comments
 * `has_many` likes
 * `has_many` hashtags
-* `belongs_to` user
+* `belongs_to` author, foreign_key: `author_id - users table`
 
 *** 
 ## `comments`
