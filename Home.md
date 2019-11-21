@@ -1,6 +1,6 @@
 Welcome to the astrogram wiki!
 
-* Heroku page 
+* [Astrogram live page](https://astrogram-prod.herokuapp.com/)
 
 * [MVP List](https://github.com/aparcanapavel/astrogram/wiki/MVP-list)
 
