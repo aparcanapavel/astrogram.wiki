@@ -1,6 +1,6 @@
 # Astrogram Sample State
 
-```js
+```json
 {
   entities: {
     posts: {
